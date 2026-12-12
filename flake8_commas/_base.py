@@ -231,7 +231,10 @@ def get_comma_errors(tokens_iter: Iterator[Token]) -> Iterator[ErrorDict]:
             stack[-1] = stack[-1]._replace(n=stack[-1].n + 1)
 
         if token.type == UNPACK:
-            stack[-1] = stack[-1]._replace(unpack=True)
+            # An unpack starts an item. Otherwise * and ** are arithmetic.
+            previous = prev_2 if prev_1.type == NEW_LINE else prev_1
+            if previous.type in OPENING or previous.type == COMMA:
+                stack[-1] = stack[-1]._replace(unpack=True)
 
         comma_allowed = token.type in CLOSING and (
             stack[-1].comma or
