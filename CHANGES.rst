@@ -3,6 +3,9 @@ Unreleased
 
 - Explicit support added for Python 3.13 and 3.14. This already worked,
   the only changes were to CI & test setup.
+- Report C812 instead of C815 or C816 for missing commas after
+  multiplication or exponentiation.
+  (`Issue #64 <https://github.com/PyCQA/flake8-commas/issues/64>`_)
 
 4.0.0 (2024-05-16)
 ------------------

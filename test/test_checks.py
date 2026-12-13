@@ -61,6 +61,16 @@ def test_bad_function_call():
     ]
 
 
+def test_arithmetic_and_unpacking():
+    filename = get_absolute_path('data/arithmetic.py')
+    assert list(get_comma_errors(get_tokens(filename))) == [
+        {'col': 9, 'line': 2, 'message': 'C812 missing trailing comma'},
+        {'col': 8, 'line': 6, 'message': 'C812 missing trailing comma'},
+        {'col': 11, 'line': 9, 'message': 'C812 missing trailing comma'},
+        {'col': 9, 'line': 15, 'message': C815},
+    ]
+
+
 def test_multiline_bad_function_def():
     fixture = 'data/multiline_bad_function_def.py'
     filename = get_absolute_path(fixture)
